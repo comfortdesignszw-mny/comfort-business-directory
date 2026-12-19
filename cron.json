@@ -1,0 +1,8 @@
+[
+  {
+    "name": "expire-promotions",
+    "cron": "*/15 * * * *",
+    "handler": "expirePromotionsHandler",
+    "timezone": "Africa/Harare"
+  }
+]

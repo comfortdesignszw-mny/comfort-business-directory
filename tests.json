@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Manage approved business product and service catalogue",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "only approved published business owners can add catalogue items",
+      "maximum five product or service items per business",
+      "product image upload",
+      "custom price and price unit",
+      "product contact CTA",
+      "public profile displays catalogue items",
+      "owner can remove a catalogue item"
+    ],
+    "description": "Verifies an approved business owner can publish a compact five-item catalogue and visitors can contact the business about each item.",
+    "steps": [
+      "Sign in as a business owner whose business is published",
+      "Open Products and services and add an item with an image, description, price range and custom price unit",
+      "Choose a WhatsApp contact CTA and save",
+      "Open the public business profile and inspect the item and CTA",
+      "Add items until five are present and attempt a sixth",
+      "Remove one item"
+    ],
+    "expected": "The profile displays up to five products or services with their image, details, custom price unit and direct contact action; a sixth item is blocked and the owner can remove an item."
+  },
+  {
+    "name": "Submit, approve and automatically expire promotional carousel ads",
+    "viewport": "desktop",
+    "covers": [
+      "business owner promotional ad submission",
+      "one ad submission per seven-day period",
+      "admin approval required before publication",
+      "admin rejection path",
+      "48-hour promotion expiry",
+      "public moving carousel displays only active approved ads",
+      "admin promotion queue"
+    ],
+    "description": "Verifies promotional ads are moderated, time-limited and displayed in the directory carousel only after approval.",
+    "steps": [
+      "Sign in as a business owner with an approved business",
+      "Submit a promotional ad with product name, image, short description, price and CTA link",
+      "Verify it is pending and not visible in the public carousel",
+      "Sign in as administrator and approve the ad",
+      "Verify it appears in the public carousel",
+      "Submit another ad within seven days and verify the weekly limit",
+      "After its 48-hour expiry time, run the expiry job and verify it is removed from the carousel"
+    ],
+    "expected": "Ads remain hidden until admin approval, approved ads show for 48 hours then expire automatically, and ordinary owners are limited to one submission per seven days."
+  },
+  {
+    "name": "Administrator can moderate promotional ads",
+    "viewport": "mobile",
+    "covers": [
+      "admin promotion approval queue",
+      "admin can approve or reject ads",
+      "admin can create ads from administration console"
+    ],
+    "description": "Verifies administrators can review promotional submissions and operate the moderation workflow.",
+    "steps": [
+      "Sign in as an administrator",
+      "Open Administration and inspect Promotional ad approvals",
+      "Approve a pending promotion or reject it",
+      "Confirm the status changes and public carousel reflects only approved active ads"
+    ],
+    "expected": "Only administrators can approve or reject promotions; pending and rejected promotions are never public."
+  },
+  {
+    "name": "Read legal documents before signing in and use business contact actions",
+    "viewport": "mobile",
+    "covers": [
+      "pre-sign-in Terms of Service and Privacy Policy",
+      "business phone, WhatsApp, email and map contact redirects"
+    ],
+    "description": "Verifies existing legal and contact flows continue to work after adding catalogue and promotion features.",
+    "steps": [
+      "Open the sign-in gate and read both legal documents",
+      "Open a published business and activate each available contact action"
+    ],
+    "expected": "Legal documents remain accessible before sign-in and each contact CTA opens the intended destination."
+  },
+  {
+    "name": "AI product description writer uses product photo and owner notes",
+    "viewport": "mobile",
+    "covers": ["authenticated approved business owner only", "product image resized before AI request", "multimodal AI reads product photo", "editable product description", "separate promotional copy", "unsupported claims are not invented"],
+    "description": "Verifies the AI product writer uses a product image and owner notes to produce two editable copy outputs.",
+    "steps": ["Sign in as owner of an approved business", "Open the product catalogue form", "Upload a product photo and enter a name, price and notes", "Generate the description and promotional copy", "Edit the generated description and use the promotional copy in an ad draft"],
+    "expected": "The AI returns an editable product description and separate promotional caption grounded in the uploaded photo and notes; it does not invent unsupported specifications or claims."
+  },
+  {
+    "name": "AI promotion performance assistant analyses impressions and clicks",
+    "viewport": "desktop",
+    "covers": ["promotion impression tracking", "promotion CTA click tracking", "CTR calculation", "admin-only performance dashboard", "AI recommendations based on campaign data", "no invented conversions or sales", "missing analytics response is handled without a white-screen crash"],
+    "description": "Verifies promotional campaign performance is measured and AI recommendations use recorded metrics only.",
+    "steps": ["Sign in as an administrator", "Open the AI Promotion Performance Assistant", "Review campaign impressions, CTA clicks and click-through rates", "Open an active promotion in the public directory and activate its CTA", "Refresh the analysis and inspect updated metrics and recommendations"],
+    "expected": "The admin dashboard shows recorded impressions and CTA clicks with calculated CTR and AI suggestions based on observed data, without claiming untracked sales or conversions; if analytics data is missing or unavailable, a helpful fallback appears and the rest of the app remains usable."
+  },
+  {
+    "name": "AI listing assistant and natural-language business discovery",
+    "viewport": "desktop",
+    "covers": [
+      "AI business description generation",
+      "natural-language business discovery",
+      "published business-only search results"
+    ],
+    "description": "Verifies existing AI listing and discovery experiences remain available.",
+    "steps": [
+      "Sign in and generate a listing description from owner notes",
+      "Search for a local business using natural language"
+    ],
+    "expected": "AI listing descriptions remain editable and discovery returns only matching published businesses."
+  }
+]

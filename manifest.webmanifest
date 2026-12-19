@@ -1,0 +1,17 @@
+{
+  "name": "Comfort Business Directory",
+  "short_name": "Comfort Directory",
+  "description": "Discover and connect with businesses across Zimbabwe.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#061629",
+  "theme_color": "#061629",
+  "icons": [
+    {
+      "src": "/resources/comfort-business-directory-icon.png",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
